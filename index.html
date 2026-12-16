@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#005AC1">
+  <meta name="description" content="Control personal de consumo eléctrico y boletas CGE">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Control CGE">
+
+  <title>Control Consumo Eléctrico CGE</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #005AC1;
+      --primary-dark: #004596;
+      --primary-container: #D8E2FF;
+      --on-primary-container: #001A41;
+      --success-container: #C4EED0;
+      --on-success-container: #072711;
+      --surface: #F7F9FC;
+      --card: #FFFFFF;
+      --text: #1A1C1E;
+      --muted: #44474F;
+      --outline: #C4C6D0;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 26, 65, 0.08);
+      border: 1px solid rgba(196, 198, 208, 0.45);
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0, 90, 193, 0.25);
+      margin: 0 auto 18px;
+      display: block;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 9999px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.16s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 90, 193, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-tonal {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F1F4FA;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .status-box.success {
+      background: var(--success-container);
+      color: var(--on-success-container);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--primary-container);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 10px auto 18px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Vista 1: Instalación desde Chrome -->
+  <main id="installView" class="card">
+    <img class="app-icon" src="./icon-192.png" alt="Ícono Control CGE" width="96" height="96">
+    <h1>Control CGE</h1>
+    <p class="subtitle">Instala el acceso con ícono propio en tu Android para abrir tu Web App privada frente al medidor.</p>
+
+    <button id="installBtn" type="button" class="btn btn-primary hidden">
+      <span class="material-symbols-outlined">download</span>
+      Instalar en mi celular
+    </button>
+
+    <a id="openDirectBtn" class="btn btn-tonal" href="https://script.google.com/macros/s/AKfycbz9PsBnVyv7SLwbhl8LsFI9YrGlTiNYRVU6h1yXCkOu-z3T7DjY0P-gMHemgrT3ApkQhw/exec">
+      <span class="material-symbols-outlined">open_in_new</span>
+      Abrir Web App ahora
+    </a>
+
+    <div id="installHint" class="status-box">
+      <strong>Cómo instalar en Android (Chrome):</strong><br>
+      Si el botón <em>Instalar en mi celular</em> aún no aparece, toca el menú <strong>⋮</strong> arriba a la derecha y selecciona <strong>Instalar aplicación</strong> (o <strong>Agregar a la pantalla principal → Instalar</strong>).
+    </div>
+
+    <div id="installedBanner" class="status-box success hidden">
+      ¡Listo! Control CGE ya quedó instalada con su ícono en tu pantalla de inicio.
+    </div>
+  </main>
+
+  <!-- Vista 2: Lanzamiento rápido desde el ícono instalado -->
+  <main id="launchView" class="card hidden">
+    <img class="app-icon" src="./icon-192.png" alt="Ícono Control CGE" width="96" height="96">
+    <h1>Control CGE</h1>
+    <p class="subtitle">Abriendo tu control de consumo eléctrico…</p>
+    <div class="spinner" aria-hidden="true"></div>
+    <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbz9PsBnVyv7SLwbhl8LsFI9YrGlTiNYRVU6h1yXCkOu-z3T7DjY0P-gMHemgrT3ApkQhw/exec">
+      <span class="material-symbols-outlined">bolt</span>
+      Abrir Control CGE
+    </a>
+  </main>
+
+  <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz9PsBnVyv7SLwbhl8LsFI9YrGlTiNYRVU6h1yXCkOu-z3T7DjY0P-gMHemgrT3ApkQhw/exec';
+
+    // Registrar Service Worker para habilitar instalación PWA en Android Chrome
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const shouldAutoLaunch = isStandalone || params.get('launch') === '1';
+
+    if (shouldAutoLaunch) {
+      document.getElementById('installView').classList.add('hidden');
+      document.getElementById('launchView').classList.remove('hidden');
+      setTimeout(() => {
+        window.location.replace(WEB_APP_URL);
+      }, 150);
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    const installHint = document.getElementById('installHint');
+    const installedBanner = document.getElementById('installedBanner');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove('hidden');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (outcome === 'accepted') {
+        installBtn.classList.add('hidden');
+        installHint.classList.add('hidden');
+        installedBanner.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.classList.add('hidden');
+      installHint.classList.add('hidden');
+      installedBanner.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
